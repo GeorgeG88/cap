@@ -34,7 +34,7 @@ FAILED_RE = re.compile(r"Failed password for (?:invalid user )?(?P<user>\S+) fro
 INVALID_RE = re.compile(r"Invalid user (?P<user>\S+) from (?P<ip>\S+)")
 ACCEPTED_RE = re.compile(r"Accepted (?:password|publickey|keyboard-interactive/pam) for (?P<user>\S+) from (?P<ip>\S+) port \d+")
 # Only sshd lines are of interest; this keeps PAM/cron/su noise out cheaply.
-SSHD_RE = re.compile(r"\bsshd\[\d+\]:\s*(?P<body>.*)$")
+SSHD_RE = re.compile(r"\bsshd(?:-\w+)?\[\d+\]:\s*(?P<body>.*)$")
 
 
 @dataclass
