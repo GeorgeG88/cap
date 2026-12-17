@@ -23,8 +23,7 @@ on every admin page, so hiding the link is for convenience, not security.
 <div class="layout">
   <aside class="sidebar">
     <a class="brand" href="{{ url_for('dashboard.index') }}">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span><strong>FLA</strong><small>Firewall Log Analyzer</small></span>
+      <span><strong>Firewall Log Analyzer</strong></span>
     </a>
     {# ep is the name of the current page (e.g. "alerts.detail"), used to highlight the active link #}
     {% set ep = request.endpoint or '' %}
