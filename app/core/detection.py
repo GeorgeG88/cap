@@ -37,6 +37,7 @@ DetectionEngine.process(event)
        -> Detection                   handed to the alerting module
 """
 
+
 from __future__ import annotations
 
 from collections import Counter, deque

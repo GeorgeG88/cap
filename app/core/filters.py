@@ -14,6 +14,7 @@ and without filtering it would fill the database and the charts and could
 push a harmless device over a detection threshold (a false positive).
 """
 
+
 from __future__ import annotations
 
 import ipaddress
