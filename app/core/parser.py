@@ -15,6 +15,7 @@ ISO 8601 / RFC 3339 timestamps (rsyslog default on newer Ubuntu releases)::
 
     2026-10-19T14:02:11.123456+03:00 host kernel: [UFW BLOCK] IN=enp0s8 OUT= ...
 
+    
 How a line is read
 ------------------
 1. Look for the "[UFW ...]" tag. No tag means the line is some other system
