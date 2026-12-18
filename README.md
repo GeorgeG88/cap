@@ -161,7 +161,7 @@ python manage.py analyze path/to/ufw.log       # run detection without the web U
 pytest -q
 ```
 
-The suite has 41 tests. They cover the parser (both timestamp formats, year rollover, malformed lines), every detection rule (positive and negative cases, duplicate handling, episodes), filtering, alert merging, escalation, cooldown, notifier retries, and the web application. The web tests cover authentication, lockout, role enforcement, open-redirect protection, security headers, HTML escaping of hostile log content, upload end-to-end, allowlisting, live monitoring with log rotation, and PDF/CSV export.
+The suite has 51 tests. They cover the parser (both timestamp formats, year rollover, malformed lines), every detection rule (positive and negative cases, duplicate handling, episodes), filtering, alert merging, escalation, cooldown, notifier retries, and the web application. The web tests cover authentication, lockout, role enforcement, open-redirect protection, security headers, HTML escaping of hostile log content, upload end-to-end, allowlisting, live monitoring with log rotation, and PDF/CSV export.
 
 For the evaluation in the paper, use real logs from the lab. Run controlled tests from the second VM against the Ubuntu host. For each test, record the start time, end time, source IP and expected rule. Generate ordinary traffic as well, such as SSH logins and web requests, so false positives can appear. Then compare the alerts the system raised against your test log to report detection rate, false positives and detection delay.
 
@@ -188,11 +188,3 @@ config.py, run.py, manage.py, setup.bat, start.bat
 - Classic syslog timestamps have no year, so the year is inferred.
 - SQLite suits a single host and lab-scale volumes, not enterprise traffic.
 
-## Potential enhancements
-
-- Automatic response: temporarily block offending IPs through UFW rules (IPS mode) with an approval step.
-- More parsers: pfSense/OPNsense, Windows Defender Firewall and iptables variants.
-- Adaptive thresholds learned from each host's normal traffic, or anomaly detection with machine learning.
-- GeoIP and threat-intelligence enrichment of source IPs.
-- Additional channels (Slack, Discord, webhooks) and SIEM export (syslog/CEF).
-- PostgreSQL backend and multi-sensor support for larger networks.
