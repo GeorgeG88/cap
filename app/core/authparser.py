@@ -58,6 +58,9 @@ class AuthStats:
                 "failed": self.failed, "accepted": self.accepted}
 
 
+
+
+
 class AuthLogParser:
     """Turns auth.log lines into AuthEvent records. Non-sshd and unrecognised
     lines are skipped (and counted), never fatal."""

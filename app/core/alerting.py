@@ -178,3 +178,5 @@ class AlertManager:
         outbox, self._outbox = self._outbox, []
         for alert, escalated, channels in outbox:
             self.notifier.enqueue(alert_to_dict(alert, escalated), channels)
+
+
